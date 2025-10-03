@@ -1,0 +1,13 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-compose
+    # Bind to localhost so the API isn't exposed to your LAN
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama   # persist models between restarts
+    restart: unless-stopped
+
+volumes:
+  ollama:
